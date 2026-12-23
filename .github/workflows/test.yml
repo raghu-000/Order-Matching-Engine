@@ -1,0 +1,33 @@
+name: C++ Build and Test
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Compile C++ program
+        run: g++ -std=c++17 -O2 -Wall -Wextra book.cpp -o book
+
+      - name: Run and verify output
+        run: |
+          ./book < orders.txt > actual.txt
+          cat actual.txt
+
+          printf '%s\n' \
+            'FILL 4 3 100 2' \
+            'FILL 4 1 101 4' \
+            'FILL 4 2 101 2' \
+            'CANCELLED' \
+            'EXPIRED 3' > expected.txt
+
+          diff -u expected.txt actual.txt
+          echo "All tests passed successfully!"
