@@ -81,6 +81,18 @@ CANCELLED
 EXPIRED 3
 ```
 
+## Test Results
+
+| Test Case | Status |
+|---|---|
+| Price-time priority matching | Passed |
+| Partial order execution | Passed |
+| Order cancellation | Passed |
+| Unmatched market order handling | Passed |
+| Automated output verification | Passed |
+
+The sample order sequence was successfully verified using GitHub Actions.
+
 ## Future Improvements
 
 - Support for multiple trading instruments
